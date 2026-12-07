@@ -343,12 +343,13 @@ I("d5","오전","한국 도착","","","여행 종료")],
 packing:[{id:"p1",t:"여권 9명분 + 여행자 보험",on:false},{id:"p2",t:"사막 새벽용 얇은 겉옷 + 선글라스",on:false},{id:"p3",t:"수영복 + 선크림",on:false},{id:"p4",t:"목베개 (밤 비행기·투어 차량)",on:false},{id:"p5",t:"마트 쇼핑용 장바구니·여분 가방",on:false}]};
 const $=s=>document.querySelector(s);
 const TRIP=(new URLSearchParams(location.search).get("trip")||"").replace(/[^A-Za-z0-9_-]/g,"");
-const OKTRIP=TRIP.length>=20;
-let REDIR=false;try{if(OKTRIP)localStorage.setItem("nt-trip",TRIP);else{const t=(localStorage.getItem("nt-trip")||"").replace(/[^A-Za-z0-9_-]/g,"");if(t.length>=20){REDIR=true;location.replace(location.pathname+"?trip="+t+location.hash)}}}catch(e){}
+const OKTRIP=TRIP.length>=16;
+const KEY=TRIP.length>=20?TRIP:TRIP+"-pad";
+let REDIR=false;try{if(OKTRIP)localStorage.setItem("nt-trip",TRIP);else{const t=(localStorage.getItem("nt-trip")||"").replace(/[^A-Za-z0-9_-]/g,"");if(t.length>=16){REDIR=true;location.replace(location.pathname+"?trip="+t+location.hash)}}}catch(e){}
 const den=e=>!!e&&(e.code==="invalid_argument"||e.code==="permission-denied");
 async function fbDb(){const cfg=window.FIREBASE_CONFIG;if(!window.firebase||!cfg||!cfg.apiKey||/YOUR_/.test(cfg.apiKey))throw new Error("config");
 if(!firebase.apps.length)firebase.initializeApp(cfg);await firebase.auth().signInAnonymously();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
-const base="trips/"+TRIP+"/";return {doc:p=>fs.doc(base+p),collection:p=>fs.collection(base+p)}}
+const base="trips/"+KEY+"/";return {doc:p=>fs.doc(base+p),collection:p=>fs.collection(base+p)}}
 const HOTEL="Hyatt Regency Nha Trang";
 const WALK="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(HOTEL)+"&travelmode=walking";
 const MAP="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(HOTEL);
@@ -474,7 +475,7 @@ $("#mdlg").addEventListener("submit",e=>{e.preventDefault();const v={name:$("#m-
 saveP(id?P.map(m=>m.id===id?Object.assign({},m,v):m):[...P,Object.assign({id:"m"+Date.now()},v)])});
 $("#m-del").addEventListener("click",()=>{const id=mEdit;closeMem();saveP(P.filter(m=>m.id!==id))});
 let rT=null;$("#c-rate").addEventListener("input",()=>{const v=+String($("#c-rate").value).replace(/[^0-9.]/g,"");if(!(v>0))return;RATE=v;renderCost();render();clearTimeout(rT);rT=setTimeout(async()=>{if(rRef){try{await rRef.set({rate:RATE})}catch(e){}}},800)});
-$("#mk").addEventListener("click",()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);const c=Array.from(a,b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");location.href=location.pathname+"?trip="+c});
+$("#mk").addEventListener("click",()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);const c=Array.from(a,b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");location.href=location.pathname+"?trip="+c});
 $("#share").addEventListener("click",async()=>{const u=location.origin+location.pathname+"?trip="+TRIP;const l=$("#sharel");l.hidden=false;try{await navigator.clipboard.writeText(u);l.textContent="복사했어요. 가족 카톡방에 붙여넣으세요: "+u}catch(e){l.textContent="이 주소를 길게 눌러 복사하세요: "+u}});
 let POS=null,PPOS=null,pmap=null,pmark=null,vmap=null,vlayer=null,LP=null;
 function showLoc(){const e=$("#f-loc");e.textContent=POS?`위치 저장됨 (${POS.lat.toFixed(5)}, ${POS.lng.toFixed(5)})`:"위치 없음";e.classList.toggle("on",!!POS);$("#f-unloc").hidden=!POS}
