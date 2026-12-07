@@ -321,6 +321,7 @@ packing:[{id:"p1",t:"여권 9명분 + 여행자 보험",on:false},{id:"p2",t:"�
 const $=s=>document.querySelector(s);
 const TRIP=(new URLSearchParams(location.search).get("trip")||"").replace(/[^A-Za-z0-9_-]/g,"");
 const OKTRIP=TRIP.length>=20;
+let REDIR=false;try{if(OKTRIP)localStorage.setItem("nt-trip",TRIP);else{const t=(localStorage.getItem("nt-trip")||"").replace(/[^A-Za-z0-9_-]/g,"");if(t.length>=20){REDIR=true;location.replace(location.pathname+"?trip="+t+location.hash)}}}catch(e){}
 const den=e=>!!e&&(e.code==="invalid_argument"||e.code==="permission-denied");
 async function fbDb(){const cfg=window.FIREBASE_CONFIG;if(!window.firebase||!cfg||!cfg.apiKey||/YOUR_/.test(cfg.apiKey))throw new Error("config");
 if(!firebase.apps.length)firebase.initializeApp(cfg);await firebase.auth().signInAnonymously();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
@@ -458,7 +459,7 @@ $("#bigov").addEventListener("click",e=>{if(e.target.id==="bigov")$("#bigov").cl
 function view(){const h=location.hash,on=h==="#info"||h==="#cost";$("#info").hidden=h!=="#info";$("#cost").hidden=h!=="#cost";document.querySelector("main").hidden=on;document.querySelector("footer").hidden=on;$("#route").hidden=on;if(on){$("#all").hidden=true;window.scrollTo(0,0)}}
 window.addEventListener("hashchange",view);
 dday();render();view();
-(async()=>{if(!OKTRIP){$("#gate").hidden=false;status("가족 비밀 링크로 열어야 일정이 저장·공유돼요.",true);return}
+(async()=>{if(!OKTRIP){if(REDIR)return;$("#gate").hidden=false;status("가족 비밀 링크로 열어야 일정이 저장·공유돼요.",true);return}
 $("#share").hidden=false;
 let db=null;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
