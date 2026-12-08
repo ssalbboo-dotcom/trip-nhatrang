@@ -554,7 +554,7 @@ let db=null;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
 try{ref=db.doc("trip/plan")}catch(e){status("공유 저장소에 연결하지 못했어요.",true);return}
 const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침(Ctrl+F5)해 주세요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
-ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
+ref.onSnapshot({includeMetadataChanges:true},s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
 if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
 else if(!s.metadata.fromCache){status("실시간 공유 중");if(!seeded){seeded=true;ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")}).catch(()=>{})}}render();if(!s.metadata.fromCache)setTimeout(autoGeo,800)},
 e=>{clearTimeout(tm);status("공유 저장소 연결이 끊겼어요. 새로고침해 주세요.",true)});
