@@ -373,7 +373,7 @@ const gl=x=>{const ll=okLL(x.lat,x.lng),q=ll?x.lat.toFixed(6)+","+x.lng.toFixed(
 return {map:okG(x.gurl)?x.gurl.trim():n?GM(n):ll?GM(q):"",walk:n?WK(n):ll?WK(q):""}};
 const lkx=x=>{const g=gl(x);if(!g.map&&!x.spot)return "";return `<div class="lk">${x.spot?`<a href="${esc(NV(x.spot))}" target="_blank" rel="noopener">소개 보기</a>`:""}${g.map?`<a href="${esc(g.map)}" target="_blank" rel="noopener">지도</a>`:""}${g.walk?`<a href="${esc(g.walk)}" target="_blank" rel="noopener">걸어서 길찾기</a>`:""}</div>`};
 const lk=(spot,map)=>(spot||map)?`<div class="lk">${spot?`<a href="${esc(NV(spot))}" target="_blank" rel="noopener">소개 보기</a>`:""}${map?`<a href="${esc(GM(map))}" target="_blank" rel="noopener">지도</a>`:""}</div>`:"";
-const MORE=[["뽀나가르 참탑","8세기 참파 사원, 시내 북쪽 강가 언덕","나트랑 뽀나가르 참탑","Po Nagar Cham Towers"],["롱선사 & 대불","계단 위 하얀 좌불, 시내 전망","나트랑 롱선사","Long Son Pagoda"],["혼쫑곶","바위 해안 산책, 일출 명소","나트랑 혼쫑곶","Hon Chong Promontory"]];
+const MORE=[["뽀나가르 참탑","8세기 참파 사원, 시내 북쪽 강가 언덕","나트랑 뽀나가르 참탑","Po Nagar Cham Towers"],["롱선사 & 대불","계단 위 하얀 좌불, 시내 전망","나트랑 롱선사","Long Son Pagoda"],["혼쫑곶","바위 해안 산책, 일출 명소","나트랑 혼쫑곶","Hon Chong Promontory"],["나트랑 대성당","1930년대 고딕 석조 성당, 언덕 위 스테인드글라스","나트랑 대성당","Nha Trang Cathedral"]];
 document.querySelectorAll(".walkto").forEach(a=>a.href=WALK);document.querySelectorAll(".mapto").forEach(a=>a.href=MAP);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let S=JSON.parse(JSON.stringify(DEF)),prev=null,ref=null,canWrite=true,busy=false,queued=false,sel=(location.hash.match(/^#(d[1-5])$/)||[])[1]||"all",editId=null;
