@@ -359,7 +359,7 @@ const cs=await fs.collection(ob+"costs").get({source:"server"});for(const d of c
 await fs.doc(nb+"trip/plan").set(op.data());try{localStorage.removeItem("nt-trip")}catch(e){}}catch(e){console.warn("migrate",e)}}
 const den=e=>!!e&&(e.code==="invalid_argument"||e.code==="permission-denied");
 async function fbDb(){const cfg=window.FIREBASE_CONFIG;if(!window.firebase||!cfg||!cfg.apiKey||/YOUR_/.test(cfg.apiKey))throw new Error("config");
-if(!firebase.apps.length)firebase.initializeApp(cfg);await firebase.auth().signInAnonymously();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
+if(!firebase.apps.length)firebase.initializeApp(cfg);await firebase.auth().signInAnonymously();const fs=firebase.firestore();try{fs.settings({experimentalForceLongPolling:true,merge:true})}catch(e){}try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
 await migrate(fs);const base="trips/"+KEY+"/";return {doc:p=>fs.doc(base+p),collection:p=>fs.collection(base+p)}}
 const HOTEL="Hyatt Regency Nha Trang";
 const WALK="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(HOTEL)+"&travelmode=walking";
@@ -553,7 +553,7 @@ dday();render();view();
 let db=null;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
 try{ref=db.doc("trip/plan")}catch(e){status("공유 저장소에 연결하지 못했어요.",true);return}
-const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
+const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침(Ctrl+F5)해 주세요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
 ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
 if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
 else if(!s.metadata.fromCache){status("실시간 공유 중");if(!seeded){seeded=true;ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")}).catch(()=>{})}}render();if(!s.metadata.fromCache)setTimeout(autoGeo,800)},
