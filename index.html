@@ -48,15 +48,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .fg b{display:block;font:800 clamp(28px,4vw,40px)/1 "Gothic A1",sans-serif;font-variant-numeric:tabular-nums}
 .fg span{font-size:14px;color:#cfe8e6}
 .fg.warn b{color:#ffb39f}
-.route{position:relative;max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.route:before{content:"";position:absolute;left:calc(max(5vw,16px) + 10%);right:calc(max(5vw,16px) + 10%);top:44px;border-top:3px dashed rgba(255,255,255,.55)}
+.route{position:relative;max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 34px;display:flex;align-items:flex-start;gap:8px}
+.route .d5{position:relative;flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.route .d5:before{content:"";position:absolute;left:10%;right:10%;top:15px;border-top:3px dashed rgba(255,255,255,.55)}
+.stop.all{flex:0 0 auto;padding:0 14px 6px 4px;margin-right:6px;border-right:1px solid rgba(255,255,255,.25)}
+.stop.all i{border-radius:9px}
+.stop em{font-style:normal}
 .stop{position:relative;background:none;border:0;padding:0 4px 6px;text-align:center;color:#e7f5f3;min-height:44px}
 .stop i{display:block;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;background:var(--sea);border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.12);transition:transform .2s}
 .stop b{display:block;font:800 18px/1.2 "Gothic A1",sans-serif}
 .stop span{display:block;font-size:13px;line-height:1.35;color:#cfe8e6}
 .stop[aria-pressed=true] i{background:var(--sand);transform:scale(1.25)}
 .stop[aria-pressed=true] b{color:var(--sand)}
-.allbtn{position:relative;display:block;margin:-18px auto 0;padding:8px 16px 18px;background:none;border:0;color:#cfe8e6;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 main{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,40px) max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .status{font-size:14px;color:var(--mute)}
@@ -186,7 +189,7 @@ label .hint{margin-left:6px}
 .ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:40px}
 footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
-@media(max-width:600px){.route{gap:2px}.stop b{font-size:15px}.stop span{font-size:12px}.route:before{top:44px}.row{grid-template-columns:4.4em minmax(0,1fr)}.acts{grid-column:2;justify-content:flex-start}.t{font-size:19px}.figs{gap:20px}}
+@media(max-width:600px){.route{gap:2px}.stop b{font-size:15px}.stop span{font-size:12px}.route{gap:4px;padding-left:10px;padding-right:10px}.route .d5{gap:2px}.stop.all{padding:0 8px 6px 0;margin-right:2px}.stop.all em,.stop.all span{display:none}.stop b{font-size:14px}.stop span{font-size:11px;word-break:keep-all}.row{grid-template-columns:4.4em minmax(0,1fr)}.acts{grid-column:2;justify-content:flex-start}.t{font-size:19px}.figs{gap:20px}}
 @media(prefers-reduced-motion:reduce){.stop i{transition:none}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -210,7 +213,6 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 <div class="figs"><div class="fg"><b id="dday">D-</b><span>출발까지</span></div><div class="fg warn"><b id="need">0</b><span>예약 필요</span></div></div>
 </div>
 <nav class="route" id="route" aria-label="날짜별 일정"></nav>
-<button class="allbtn" id="all" type="button">전체 일정 한 번에 보기</button>
 </header>
 <main>
 <section>
@@ -429,8 +431,7 @@ function status(t,bad){const e=$("#st");e.textContent=t;e.classList.toggle("bad"
 function dday(){const now=new Date(),t=new Date(2027,1,8),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((t-a)/864e5);$("#dday").textContent=d>0?"D-"+d:d===0?"D-day":"여행 중";}
 function render(){
 const items=Array.isArray(S.items)?S.items:[],pk=Array.isArray(S.packing)?S.packing:[];
-$("#route").innerHTML=DAYS.map((d,i)=>`<button class="stop" type="button" data-d="${d.k}" aria-pressed="${sel===d.k}"><i></i><b>${d.d}(${d.w})</b><span>${esc(d.n)}</span></button>`).join("");
-$("#all").hidden=sel==="all"||location.hash==="#info"||location.hash==="#cost";
+$("#route").innerHTML=`<button class="stop all" type="button" data-d="all" aria-pressed="${sel==="all"}"><i></i><b>전체<em> 일정</em></b><span>5일 한눈에</span></button><div class="d5" role="group" aria-label="날짜별 보기">`+DAYS.map((d,i)=>`<button class="stop" type="button" data-d="${d.k}" aria-pressed="${sel===d.k}"><i></i><b>${d.d}(${d.w})</b><span>${esc(d.n)}</span></button>`).join("")+`</div>`;
 renderMem();renderCost();if(typeof drawMap==="function"&&!$("#mapv").hidden)drawMap();
 const shown=sel==="all"?DAYS:DAYS.filter(d=>d.k===sel);
 $("#days").innerHTML=shown.map(d=>{const its=items.filter(x=>x.day===d.k).sort((a,b)=>key(a.time)-key(b.time));const di=DAYS.indexOf(d)+1;
@@ -457,7 +458,7 @@ $("#dlgt").textContent=id?"일정 수정":"일정 추가";$("#f-day").innerHTML=
 $("#f-day").value=x.day;$("#f-time").value=x.time;$("#f-title").value=x.title;$("#f-dur").value=x.dur||"";$("#f-book").value=x.book||"";$("#f-memo").value=x.memo||"";$("#f-spot").value=x.spot||"";$("#f-map").value=x.map||"";$("#f-del").hidden=!id;$("#ov").classList.add("on");$("#f-title").focus()}
 function closeDlg(){$("#ov").classList.remove("on");editId=null}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
-if(t.dataset.d){sel=t.dataset.d;history.replaceState(null,"","#"+sel);render();return}
+if(t.dataset.d){sel=t.dataset.d;history.replaceState(null,"",sel==="all"?location.pathname:"#"+sel);render();return}
 if(t.dataset.bk){if(!canWrite)return;const id=t.dataset.bk;change(()=>{const x=S.items.find(z=>z.id===id);if(x)x.book=x.book==="need"?"done":"need"});return}
 if(t.dataset.ed){openDlg(t.dataset.ed);return}
 if(t.dataset.ca){openCost(null,t.dataset.ca);return}
@@ -468,7 +469,6 @@ if(t.dataset.back){location.hash="";return}
 if(t.dataset.add){openDlg(null,t.dataset.add);return}
 if(t.dataset.mo){const m=MORE[+t.dataset.mo];if(m)openDlg(null,"d3",{title:m[0],memo:m[1],spot:m[2],map:m[3]});return}
 if(t.dataset.px){const id=t.dataset.px;change(()=>{S.packing=S.packing.filter(p=>p.id!==id)});return}});
-$("#all").addEventListener("click",()=>{sel="all";history.replaceState(null,"",location.pathname+location.search);render()});
 $("#undo").addEventListener("click",()=>{if(!prev)return;S=prev;prev=null;$("#undo").hidden=true;render();save()});
 document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.pk;if(!id)return;MY.checked[id]=e.target.checked;render();saveMy()});
 $("#pkf").addEventListener("submit",e=>{e.preventDefault();const v=$("#pkin").value.trim();if(!v)return;$("#pkin").value="";change(()=>{S.packing.push({id:"p"+Date.now(),t:v,on:false})})});
@@ -547,7 +547,7 @@ $("#ph").innerHTML=PH.map((p,i)=>`<button class="pc" type="button" data-ph="${i}
 $("#ph").addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;const p=PH[+b.dataset.ph];$("#bigko").textContent=p[0];$("#bigvi").textContent=p[1];$("#bigrd").textContent=p[2];$("#bigov").classList.add("on")});
 $("#bigx").addEventListener("click",()=>$("#bigov").classList.remove("on"));
 $("#bigov").addEventListener("click",e=>{if(e.target.id==="bigov")$("#bigov").classList.remove("on")});
-function view(){const h=location.hash,on=h==="#info"||h==="#cost";$("#info").hidden=h!=="#info";$("#cost").hidden=h!=="#cost";document.querySelector("main").hidden=on;document.querySelector("footer").hidden=on;$("#route").hidden=on;if(on){$("#all").hidden=true;window.scrollTo(0,0)}}
+function view(){const h=location.hash,on=h==="#info"||h==="#cost";$("#info").hidden=h!=="#info";$("#cost").hidden=h!=="#cost";document.querySelector("main").hidden=on;document.querySelector("footer").hidden=on;$("#route").hidden=on;if(on)window.scrollTo(0,0)}
 window.addEventListener("hashchange",view);
 dday();render();view();
 (async()=>{$("#share").hidden=false;
