@@ -93,6 +93,13 @@ aside{display:grid;gap:22px;position:sticky;top:16px}
 .ck.on span{text-decoration:line-through;color:var(--mute)}
 .ck .x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:18px;padding:4px 8px}
 .pk{display:flex;gap:8px;margin-top:8px}
+.pk.sh input#shpr,.pk.sh input[name=p]{flex:0 0 7em;min-width:0}
+.pk.sh input{min-width:0}
+.ck .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.ck .pr{color:var(--mute);font-size:13px;white-space:nowrap}
+.ck .e{background:none;border:0;color:var(--mute);font-size:15px;padding:4px 6px}
+.ck + .pk.sh{margin:4px 0 8px}
+.lnk{background:none;border:0;padding:0;color:var(--sea2);text-decoration:underline;font:inherit;cursor:pointer}
 .pk input{flex:1;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .pk button,.btn{border:0;border-radius:8px;background:var(--sea);color:#fff;padding:9px 14px;font-weight:600;min-height:40px}
 .notes{margin:0;padding-left:18px;font-size:15px}
@@ -234,6 +241,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 <div class="pan"><h2>더 가볼 만한 곳</h2><div id="more"></div></div>
 <div class="pan"><h2>예약 체크</h2><div id="bks"></div></div>
 <div class="pan"><h2>준비물</h2><p class="status" style="margin:0 0 6px">체크는 이 휴대폰에만 저장돼요. 목록은 함께 써요.</p><div id="pack"></div><form class="pk" id="pkf"><input id="pkin" placeholder="준비물 추가" aria-label="준비물 추가"><button type="submit">추가</button></form></div>
+<div class="pan"><h2>담시장 쇼핑 리스트</h2><p class="status" style="margin:0 0 6px">가족이 함께 써요. 산 물건을 체크하면 모두에게 보여요. <button class="lnk" type="button" id="damb2">시세표 보기</button></p><div id="shop"></div><form class="pk sh" id="shf"><input id="shin" placeholder="살 물건 (예: 커피 3봉)" aria-label="살 물건"><input id="shpr" placeholder="가격·예산" aria-label="가격 또는 예산"><button type="submit">추가</button></form></div>
 <div class="pan"><h2>알아두기</h2><ul class="notes">
 <li>2월 나트랑은 건기, 낮 25–29°C. 사막 새벽은 쌀쌀해서 겉옷이 필요해요.</li>
 <li>9명 이동은 16인승 차량 대절, 또는 Grab 7인승 2대.</li>
@@ -388,7 +396,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let S=JSON.parse(JSON.stringify(DEF)),prev=null,ref=null,canWrite=true,busy=false,queued=false,sel=(location.hash.match(/^#(d[1-5])$/)||[])[1]||"all",editId=null;
 const key=t=>{const m=String(t).match(/^(\d{1,2}):(\d{2})/);if(m)return +m[1]*60+ +m[2];if(/자정/.test(t))return 1440;if(/오전/.test(t))return 360;if(/오후/.test(t))return 780;return 2000};
 const BK={need:["need","예약 필요"],done:["done","예약 완료"],"":["none","예약 없음"]};
-let seeded=false,MY={checked:{}},myRef=null,P=[],pRef=null,pRW=false,pRead=false,C=[],cCol=null,costRW=false,RATE=18000,rRef=null,cEdit=null,mEdit=null;
+let SH=[],shRef=null,SHED=null,seeded=false,MY={checked:{}},myRef=null,P=[],pRef=null,pRW=false,pRead=false,C=[],cCol=null,costRW=false,RATE=18000,rRef=null,cEdit=null,mEdit=null;
 try{const v=JSON.parse(localStorage.getItem("nt-pack")||"null");if(v&&v.checked)MY=v}catch(e){}
 const CATS=["식대","간식·카페","숙소","교통","투어·입장","마사지","쇼핑","기타"];
 const W=c=>{const a=+c.amt||0;return c.cur==="KRW"?a:a*1000/(RATE||18000)};
@@ -399,6 +407,19 @@ const dayW=k=>C.filter(c=>c.day===k).reduce((a,c)=>a+W(c),0);
 const pname=id=>id==="pool"?"공금(회비)":((P.find(x=>x.id===id)||{}).name||"미정");
 function cst(t,bad){const e=$("#cst");e.textContent=t;e.classList.toggle("bad",!!bad)}
 async function saveMy(){try{localStorage.setItem("nt-pack",JSON.stringify(MY))}catch(e){}if(myRef){try{await myRef.set({checked:MY.checked})}catch(e){myRef=null}}}
+function renderShop(){const el=$("#shop");if(!el)return;
+el.innerHTML=SH.length?SH.map(x=>SHED===x.id?`<form class="pk sh" data-shf="${esc(x.id)}"><input name="t" value="${esc(x.t)}" aria-label="물건"><input name="p" value="${esc(x.p||"")}" aria-label="가격"><button type="submit">저장</button><button type="button" class="ghost" data-shc="1">취소</button></form>`
+:`<label class="ck${x.on?" on":""}"><input type="checkbox" data-sh="${esc(x.id)}" ${x.on?"checked":""}><span class="nm">${esc(x.t)}</span>${x.p?`<span class="pr">${esc(x.p)}</span>`:""}<button class="e" type="button" data-se="${esc(x.id)}" aria-label="수정">✎</button><button class="x" type="button" data-sx="${esc(x.id)}" aria-label="삭제">×</button></label>`).join("")
+:`<p class="status" style="margin:4px 0">아직 없어요. 시세표를 보고 살 물건을 적어 보세요.</p>`}
+async function saveShop(next){const old=SH;SH=next;render();if(!shRef)return;try{await shRef.set({list:SH,updated:Date.now()})}catch(e){SH=old;render();status("쇼핑 리스트를 저장하지 못했어요. 새로고침한 뒤 다시 해주세요.",true)}}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.dataset.se){e.preventDefault();SHED=t.dataset.se;renderShop();const f=document.querySelector(`[data-shf="${CSS.escape(SHED)}"] input`);if(f)f.focus();return}
+if(t.dataset.sx){e.preventDefault();const id=t.dataset.sx;saveShop(SH.filter(x=>x.id!==id));return}
+if(t.dataset.shc){SHED=null;renderShop()}});
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.sh;if(!id)return;saveShop(SH.map(x=>x.id===id?{...x,on:e.target.checked}:x))});
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-shf]");if(!f)return;e.preventDefault();const id=f.dataset.shf,t=f.elements.t.value.trim(),pv=f.elements.p.value.trim();SHED=null;if(!t){renderShop();return}saveShop(SH.map(x=>x.id===id?{...x,t,p:pv}:x))});
+$("#shf").addEventListener("submit",e=>{e.preventDefault();const t=$("#shin").value.trim(),pv=$("#shpr").value.trim();if(!t)return;$("#shin").value="";$("#shpr").value="";saveShop([...SH,{id:"s"+Date.now(),t,p:pv,on:false}])});
+$("#damb2").addEventListener("click",()=>$("#damov").classList.add("on"));
 function renderMem(){
 $("#madd").hidden=!pRW;
 if(!pRead){$("#mems").innerHTML=`<p class="status">불러오는 중…</p>`;return}
@@ -438,7 +459,7 @@ function dday(){const now=new Date(),t=new Date(2027,1,8),a=new Date(now.getFull
 function render(){
 const items=Array.isArray(S.items)?S.items:[],pk=Array.isArray(S.packing)?S.packing:[];
 $("#route").innerHTML=`<button class="stop all" type="button" data-d="all" aria-pressed="${sel==="all"}"><i></i><b>전체<em> 일정</em></b><span>5일 한눈에</span></button><div class="d5" role="group" aria-label="날짜별 보기">`+DAYS.map((d,i)=>`<button class="stop" type="button" data-d="${d.k}" aria-pressed="${sel===d.k}"><i></i><b>${d.d}(${d.w})</b><span>${esc(d.n)}</span></button>`).join("")+`</div>`;
-renderMem();renderCost();if(typeof drawMap==="function"&&!$("#mapv").hidden)drawMap();
+renderMem();renderShop();renderCost();if(typeof drawMap==="function"&&!$("#mapv").hidden)drawMap();
 const shown=sel==="all"?DAYS:DAYS.filter(d=>d.k===sel);
 $("#days").innerHTML=shown.map(d=>{const its=items.filter(x=>x.day===d.k).sort((a,b)=>key(a.time)-key(b.time));const di=DAYS.indexOf(d)+1;
 return `<div class="day"><div class="dayh"><h2>Day ${di} · ${d.d}(${d.w})</h2><span>${esc(d.n)}${dayW(d.k)?` · 지출 ${fW(dayW(d.k))}`:""}</span></div>${its.map(x=>{const b=BK[x.book]||BK[""];const tt=/^\d{1,2}:\d{2}/.test(x.time);
@@ -571,6 +592,7 @@ e=>{clearTimeout(tm);status("공유 저장소 연결이 끊겼어요. 새로고�
 let uid=null;
 if(uid){try{myRef=db.doc("data/users/"+uid+"/me");const g=await myRef.get();if(g.exists){const d=g.data()||{};MY={checked:Object.assign({},d.checked||{})};render()}else if(Object.keys(MY.checked).length)saveMy()}catch(e){myRef=null}}
 try{pRef=db.doc("trip/people");pRef.onSnapshot(s=>{pRead=canWrite;pRW=canWrite;if(s.exists){const d=s.data()||{};P=Array.isArray(d.list)?d.list.map(m=>({id:String(m.id||""),name:String(m.name||""),phone:String(m.phone||""),room:String(m.room||"")})):[]}render()},e=>{})}catch(e){}
+try{shRef=db.doc("trip/shop");shRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const d=s.exists?s.data()||{}:{};SH=Array.isArray(d.list)?d.list.map(x=>({id:String(x.id||""),t:String(x.t||""),p:String(x.p||""),on:!!x.on})):[];render()},e=>{})}catch(e){}
 try{rRef=db.doc("trip/costcfg");rRef.onSnapshot(s=>{if(s.exists){const v=+(s.data()||{}).rate;if(v>0)RATE=v}render()},e=>{})}catch(e){}
 try{cCol=db.collection("costs");costRW=canWrite;cCol.onSnapshot(q=>{C=q.docs.map(d=>{const x=d.data()||{};return {id:d.id,title:String(x.title||""),amt:+x.amt||0,cur:x.cur==="KRW"?"KRW":"VND",cat:String(x.cat||"기타"),payer:String(x.payer||""),item:String(x.item||""),day:String(x.day||""),ts:+x.ts||0}});render()},e=>{cst("비용 기록을 불러오지 못했어요.",true)})}catch(e){}
 render();
