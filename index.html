@@ -376,7 +376,6 @@ a.lnk{font-size:14px;white-space:nowrap}
 <div class="pan"><h2>날짜별 기록</h2><div id="clist"></div></div>
 <div style="display:grid;gap:22px;align-content:start">
 <div class="pan"><h2>분류별</h2><div id="ccat"></div></div>
-<div class="pan"><h2>정산</h2><div id="cset"></div><p class="status" style="margin:8px 0 0">각자 낸 돈을 모아 똑같이 나눠요. 공금(회비)으로 낸 건 정산에서 빠져요.</p></div>
 </div></div>
 </section>
 <nav class="tabs" aria-label="메뉴"><a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>오늘</span></a><a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg><span>전체일정</span></a><a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.6"/></svg><span>여행정보</span></a><a href="#shopping" data-tab="shopping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span>쇼핑정보</span></a><a href="#cost" data-tab="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/></svg><span>지출</span></a></nav>
@@ -525,7 +524,7 @@ if(t.dataset.sbuy){const x=SI.find(z=>z.id===t.dataset.sbuy);if(!x)return;if(SH.
 function renderMem(){
 $("#madd").hidden=!pRW;
 if(!pRead){$("#mems").innerHTML=`<p class="status">불러오는 중…</p>`;return}
-$("#mems").innerHTML=P.map(m=>`<div class="mem"><div><b>${esc(m.name)}</b>${m.room?` · ${esc(m.room)}`:""}${m.phone?`<p><a href="tel:${esc(String(m.phone).replace(/[^0-9+]/g,""))}">${esc(m.phone)}</a></p>`:""}</div>${pRW?`<button class="ed" type="button" data-me="${esc(m.id)}">수정</button>`:""}</div>`).join("")||`<p class="status">아직 가족 이름이 없어요. 추가하면 비용 정산에도 쓰여요.</p>`;
+$("#mems").innerHTML=P.map(m=>`<div class="mem"><div><b>${esc(m.name)}</b>${m.room?` · ${esc(m.room)}`:""}${m.phone?`<p><a href="tel:${esc(String(m.phone).replace(/[^0-9+]/g,""))}">${esc(m.phone)}</a></p>`:""}</div>${pRW?`<button class="ed" type="button" data-me="${esc(m.id)}">수정</button>`:""}</div>`).join("")||`<p class="status">아직 가족 이름이 없어요. 추가하면 지출의 낸 사람 목록에도 나와요.</p>`;
 }
 function renderCost(){
 const tot=C.reduce((a,c)=>a+W(c),0),n=P.length||9;
@@ -537,11 +536,6 @@ $("#clist").innerHTML=C.length?byDay.map(d=>{const cs=C.filter(c=>(c.day||"")===
 return `<div class="cday"><span>${esc(d.l)}</span><span>${fW(cs.reduce((a,c)=>a+W(c),0))}</span></div>`+cs.map(c=>{const i=it(c.item);return `<div class="cr"><div><b>${esc(c.title)}</b><p>${esc(c.cat||"기타")} · 낸 사람 ${esc(pname(c.payer))}${i?` · ${esc(i.time)} ${esc(i.title)}`:""}</p>${c.by||c.ts?`<p class="cby">✍️ ${c.by?esc(c.by)+" 기록":"기록"}${c.ts?" · "+esc(new Date(c.ts).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})):""}</p>`:""}</div><div class="amt">${fW(W(c))}${c.cur!=="KRW"?`<small>${fA(c)}</small>`:""}</div>${costRW?`<button class="ed" type="button" data-ce="${esc(c.id)}">수정</button>`:"<span></span>"}</div>`}).join("")}).join(""):`<p class="status">아직 기록이 없어요. 일정 옆 "+ 비용"이나 위의 "+ 비용 추가"로 적어 보세요.</p>`;
 const cats=CATS.map(k=>[k,C.filter(c=>(c.cat||"기타")===k).reduce((a,c)=>a+W(c),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=cats.length?cats[0][1]:1;
 $("#ccat").innerHTML=cats.map(([k,v])=>`<div class="cbar"><span>${esc(k)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><em>${fW(v)}</em></div>`).join("")||`<p class="status">기록이 쌓이면 보여요.</p>`;
-if(!P.length){$("#cset").innerHTML=`<p class="status">일정 화면의 "가족 연락처 · 객실"에 이름을 넣으면 누가 누구에게 얼마를 보내면 되는지 계산해 드려요.</p>`;return}
-const paid=P.map(m=>({m,v:C.filter(c=>c.payer===m.id).reduce((a,c)=>a+W(c),0)})),pt=paid.reduce((a,x)=>a+x.v,0),sh=pt/P.length;
-const bal=paid.map(x=>({n:x.m.name,b:x.v-sh}));const cr=bal.filter(x=>x.b>1).sort((a,b)=>b.b-a.b),db=bal.filter(x=>x.b<-1).sort((a,b)=>a.b-b.b);const T=[];let i=0,j=0;
-while(i<db.length&&j<cr.length){const a=Math.min(-db[i].b,cr[j].b);T.push([db[i].n,cr[j].n,a]);db[i].b+=a;cr[j].b-=a;if(db[i].b>-1)i++;if(cr[j].b<1)j++}
-$("#cset").innerHTML=paid.map(x=>`<div class="tr"><span>${esc(x.m.name)}</span><em>${fW(x.v)} 냄</em></div>`).join("")+`<div class="tr"><span>1인당 부담</span><em>${fW(sh)}</em></div>`+(T.length?`<h3 style="font-size:16px;margin:14px 0 4px">보낼 돈</h3>`+T.map(t=>`<div class="tr"><span>${esc(t[0])} → ${esc(t[1])}</span><em>${fW(t[2])}</em></div>`).join(""):`<p class="status">지금은 보낼 돈이 없어요.</p>`);
 }
 function openCost(id,item){cEdit=id;const c=id?C.find(z=>z.id===id):null;if(id&&!c)return;const it=item?(S.items||[]).find(x=>x.id===item):null;
 $("#cdt").textContent=id?"비용 수정":"비용 추가";
@@ -570,7 +564,7 @@ return `<div class="row${nx?" nx":""}"><div class="t${tt?"":" txt"}">${esc(x.tim
 function renderToday(items){const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),t0=new Date(2027,1,8);const di=Math.round((a-t0)/864e5);
 let d,head,extra="";if(di>=0&&di<DAYS.length){d=DAYS[di];head=`오늘 · Day ${di+1} ${d.d}(${d.w})`}else if(di<0){d=DAYS[0];head=`출발일 일정 · ${d.d}(${d.w})`}else{d=null;head="여행이 끝났어요"}
 const el=$("#tdays");if(!el)return;$("#tdh").textContent=head;
-if(!d){el.innerHTML=`<p class="status">즐거운 여행이었어요! <a class="lnk" href="#cost">함께 쓴 비용 정산 보기 →</a></p>`;return}
+if(!d){el.innerHTML=`<p class="status">즐거운 여행이었어요! <a class="lnk" href="#cost">함께 쓴 비용 보기 →</a></p>`;return}
 const its=items.filter(x=>x.day===d.k).sort((p,q)=>key(p.time)-key(q.time));
 let nxId=null;if(di>=0&&di<DAYS.length){const m=now.getHours()*60+now.getMinutes();const n=its.find(x=>{const r=String(x.time).match(/^(\d{1,2}):(\d{2})/);return r&&(+r[1])*60+(+r[2])>=m});if(n)nxId=n.id}
 el.innerHTML=`<p class="status" style="margin:0 0 4px">${esc(d.n)}${dayW(d.k)?` · 지출 ${fW(dayW(d.k))}`:""}</p><div class="tday">${its.map(x=>rowH(x,x.id===nxId)).join("")||`<p class="status">아직 일정이 없어요.</p>`}</div>${canWrite?`<button class="add" type="button" data-add="${d.k}">+ ${d.d} 일정 추가</button>`:""}`}
