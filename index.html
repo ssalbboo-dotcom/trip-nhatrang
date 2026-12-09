@@ -22,11 +22,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",sys
 h1,h2,h3{font-family:"Gothic A1","IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.top{background:linear-gradient(180deg,#0a4f5c 0%,var(--sea) 55%,var(--sea2) 100%);color:#f4fbfa;position:relative;overflow:hidden}
-.top svg.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.head{position:relative;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end;padding:clamp(24px,4vw,44px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
-.head h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800}
-.head p{margin:8px 0 0;color:#cfe8e6;font-size:16px}
 .stay{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:14px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;min-height:44px;border:1px solid rgba(255,255,255,.25)}
 .stay:hover{background:rgba(255,255,255,.2)}
 .stay b{font-weight:700}
@@ -60,7 +55,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stop span{display:block;font-size:13px;line-height:1.35;color:#cfe8e6}
 .stop[aria-pressed=true] i{background:var(--sand);transform:scale(1.25)}
 .stop[aria-pressed=true] b{color:var(--sand)}
-main{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,40px) max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .status{font-size:14px;color:var(--mute)}
 .status.bad{color:var(--coral)}
@@ -82,7 +76,6 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,40px) max(5vw,16px) 6
 .ed{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;min-height:32px}
 .add{margin-top:12px;background:none;border:1.5px dashed var(--line);border-radius:10px;width:100%;padding:12px;color:var(--mute);min-height:44px}
 .add:hover,.ed:hover{border-color:var(--sea2);color:var(--ink)}
-aside{display:grid;gap:22px;position:sticky;top:16px}
 .pan{background:var(--panel);border-radius:14px;padding:20px}
 .pan h2{font-size:20px;font-weight:800;margin-bottom:10px}
 .bk{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -109,7 +102,6 @@ aside{display:grid;gap:22px;position:sticky;top:16px}
 .stay.info{background:#ffd9a8;color:#13282b;border-color:#ffd9a8}
 .stay.info:hover{background:#ffe7c7}
 .stay.info span{color:#7a3b12}
-#info,#cost{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,40px) max(5vw,16px) 60px}
 .back{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
 .ih{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin:18px 0 8px}
 .ih h2{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
@@ -130,7 +122,7 @@ aside{display:grid;gap:22px;position:sticky;top:16px}
 .il b{color:var(--ink)}
 .em{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
 .em div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.em b{display:block;font:800 26px/1.1 "Gothic A1",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.em b{display:block;font:800 clamp(20px,6vw,26px)/1.15 "Gothic A1",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .em span{font-size:14px;color:var(--mute)}
 .big{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px 22px;width:min(560px,100%);text-align:center}
 .big b{display:block;font:800 clamp(34px,8vw,56px)/1.15 "Gothic A1",sans-serif;margin:8px 0 12px;overflow-wrap:anywhere}
@@ -199,16 +191,48 @@ label .hint{margin-left:6px}
 .dbtn{display:flex;gap:8px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
 .del{background:none;border:1px solid var(--coral);color:var(--coral);border-radius:8px;padding:9px 14px;min-height:40px}
 .ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:40px}
-footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:600px){.route{gap:2px}.stop b{font-size:15px}.stop span{font-size:12px}.route{gap:4px;padding-left:10px;padding-right:10px}.route .d5{gap:2px}.stop.all{padding:0 8px 6px 0;margin-right:2px}.stop.all em,.stop.all span{display:none}.stop b{font-size:14px}.stop span{font-size:11px;word-break:keep-all}.row{grid-template-columns:4.4em minmax(0,1fr)}.acts{grid-column:2;justify-content:flex-start}.t{font-size:19px}.figs{gap:20px}}
 @media(prefers-reduced-motion:reduce){.stop i{transition:none}}
+/* app shell: slim title bar, one column of cards, bottom tab bar */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0a4f5c,var(--sea));color:#f4fbfa;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.appbar h1{font-size:19px;font-weight:800}
+.view{max-width:760px;margin:0 auto;padding:16px 16px 24px;display:grid;gap:16px;align-content:start}
+.view>.ig,.view>.cfig,.view>.ih{margin:0}
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#0a4f5c 0%,var(--sea) 55%,var(--sea2) 100%);color:#f4fbfa;min-height:180px;padding:22px 22px 60px}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hin{position:relative;display:flex;flex-direction:column;gap:2px}
+.hin b{font:800 clamp(44px,12vw,60px)/1 "Gothic A1",sans-serif;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.hin span{color:#cfe8e6;font-size:15px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qk{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:64px}
+.qk small{font-size:13px;color:var(--mute)}
+.qk b{font:800 19px/1.2 "Gothic A1",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.qk.warn b{color:var(--coral)}
+.qk:hover{outline:2px solid var(--sea2)}
+.ph3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.ph3 h2{margin:0}
+a.lnk{font-size:14px;white-space:nowrap}
+.tday .row:last-child{border-bottom:0}
+.row.nx{background:color-mix(in srgb,var(--sand) 22%,transparent);border-radius:10px;padding-left:8px;padding-right:8px}
+.nxb{display:inline-block;font-size:12px;font-weight:700;color:#7a3b12;background:var(--sand);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.route{border-radius:18px;background:linear-gradient(180deg,#0a4f5c,var(--sea2));padding:18px 14px 12px;margin:0;max-width:none}
+#plan .day{margin-bottom:14px}
+.foot{margin:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,calc(50vw - 380px)) calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;border-radius:12px;min-height:52px;justify-content:center}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--sea2)}
+.tabs a[aria-current=page] svg{stroke-width:2.3}
+@media(min-width:700px){.appbar h1{font-size:21px}}
+@media(max-width:420px){.quick{gap:8px}.qk{padding:10px}.qk b{font-size:17px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
-<header class="top">
-<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<header class="appbar"><h1>나트랑 가족여행</h1></header>
+<section id="today" class="view">
+<div class="hero"><svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="dn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dca8"/><stop offset="1" stop-color="#d9a965"/></linearGradient>
 <linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1395a0" stop-opacity=".55"/><stop offset="1" stop-color="#0b5d6b" stop-opacity="0"/></linearGradient></defs>
 <circle cx="820" cy="60" r="34" fill="#ffd27a" opacity=".8"/><circle cx="820" cy="60" r="54" fill="#ffd27a" opacity=".12"/>
@@ -218,44 +242,28 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 <g stroke="#bfe9ea" stroke-width="2" fill="none" opacity=".35"><path d="M420 330 q20 -8 40 0 t40 0"/><path d="M640 342 q20 -8 40 0 t40 0"/><path d="M860 328 q20 -8 40 0 t40 0"/></g>
 <g transform="translate(1120 360)"><path d="M0 0 C-6 -70 -2 -130 14 -190" stroke="#3c2a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
 <g fill="#0f3e33"><path d="M14 -190 C-30 -205 -70 -190 -90 -160 C-50 -180 -20 -180 14 -190Z"/><path d="M14 -190 C50 -215 90 -205 110 -180 C70 -195 40 -192 14 -190Z"/><path d="M14 -190 C0 -230 -30 -245 -60 -240 C-25 -228 -5 -212 14 -190Z"/><path d="M14 -190 C40 -170 55 -135 52 -110 C40 -140 28 -165 14 -190Z"/></g></g>
-</svg>
-<div class="head">
-<div><h1>나트랑 가족여행</h1><p>2027년 2월 8일(월) – 12일(금) · 3박 5일 · 가족 9명</p>
-<div class="chips"><a class="stay walkto" href="#" target="_blank" rel="noopener"><b>숙소 길찾기</b><span>→</span></a><a class="stay info" href="#info"><b>여행 정보</b><span>→</span></a><a class="stay cost" href="#cost"><b>함께 쓴 비용</b><span id="ctot">0원 →</span></a></div></div>
-<div class="figs"><div class="fg"><b id="dday">D-</b><span>출발까지</span></div><div class="fg warn"><b id="need">0</b><span>예약 필요</span></div></div>
-</div>
+</svg><div class="hin"><b id="dday">D-</b><span>2027년 2월 8일(월) – 12일(금)</span><span>3박 5일 · 가족 9명</span></div></div>
+<div class="quick"><a class="qk walkto" href="#" target="_blank" rel="noopener"><small>숙소</small><b>길찾기</b></a><a class="qk" href="#cost"><small>함께 쓴 비용</small><b id="ctot">0원</b></a><a class="qk warn" href="#plan"><small>예약 필요</small><b id="need">0</b></a></div>
+<div class="pan"><div class="ph3"><h2 id="tdh">오늘 일정</h2><a class="lnk" href="#plan">전체일정 →</a></div><div id="tdays"></div></div>
+<div class="pan"><h2>예약 체크</h2><div id="bks"></div></div>
+<div class="pan"><h2>준비물</h2><p class="status" style="margin:0 0 6px">체크는 이 휴대폰에만 저장돼요. 목록은 함께 써요.</p><div id="pack"></div><form class="pk" id="pkf"><input id="pkin" placeholder="준비물 추가" aria-label="준비물 추가"><button type="submit">추가</button></form></div>
+<div class="pan hot"><h2>숙소</h2><h3>하얏트 리젠시 나트랑</h3><p>2/9(화) 15:00 체크인 – 2/11(목) 16:00 레이트 체크아웃 · 2박<br>쩐푸 거리 해변 앞</p>
+<a class="go walkto" href="#" target="_blank" rel="noopener">지금 위치에서 걸어서 길찾기</a>
+<a class="go2 mapto" href="#" target="_blank" rel="noopener">구글맵에서 위치 보기</a></div>
+</section>
+<section id="plan" class="view" hidden>
 <nav class="route" id="route" aria-label="날짜별 일정"></nav>
-</header>
-<main>
-<section>
 <div class="bar"><span class="status" id="st">불러오는 중…</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="undo" id="mapbtn" type="button">지도로 보기</button><button class="undo" id="share" type="button" hidden>가족에게 보낼 주소 복사</button><button class="undo" id="undo" type="button" hidden>되돌리기</button></span></div>
 <p class="status" id="sharel" hidden style="overflow-wrap:anywhere"></p>
 <div id="mapv" hidden></div>
 <div id="days"></div>
-</section>
-<aside>
-<div class="pan hot"><h2>숙소</h2><h3>하얏트 리젠시 나트랑</h3><p>2/9(화) 15:00 체크인 – 2/11(목) 16:00 레이트 체크아웃 · 2박<br>쩐푸 거리 해변 앞</p>
-<a class="go walkto" href="#" target="_blank" rel="noopener">지금 위치에서 걸어서 길찾기</a>
-<a class="go2 mapto" href="#" target="_blank" rel="noopener">구글맵에서 위치 보기</a></div>
-<div class="pan"><h2>가족 연락처 · 객실</h2><div id="mems"></div><button class="add" type="button" id="madd" hidden>+ 가족 추가</button><p class="status" style="margin:8px 0 0">사이트 주소를 아는 사람은 누구나 볼 수 있어요.</p></div>
 <div class="pan"><h2>더 가볼 만한 곳</h2><div id="more"></div></div>
-<div class="pan"><h2>예약 체크</h2><div id="bks"></div></div>
-<div class="pan"><h2>준비물</h2><p class="status" style="margin:0 0 6px">체크는 이 휴대폰에만 저장돼요. 목록은 함께 써요.</p><div id="pack"></div><form class="pk" id="pkf"><input id="pkin" placeholder="준비물 추가" aria-label="준비물 추가"><button type="submit">추가</button></form></div>
-<div class="pan"><h2>담시장 쇼핑 리스트</h2><p class="status" style="margin:0 0 6px">가족이 함께 써요. 산 물건을 체크하면 모두에게 보여요. <button class="lnk" type="button" id="damb2">시세표 보기</button></p><div id="shop"></div><form class="pk sh" id="shf"><input id="shin" placeholder="살 물건 (예: 커피 3봉)" aria-label="살 물건"><input id="shpr" placeholder="가격·예산" aria-label="가격 또는 예산"><button type="submit">추가</button></form></div>
-<div class="pan"><h2>알아두기</h2><ul class="notes">
-<li>2월 나트랑은 건기, 낮 25–29°C. 사막 새벽은 쌀쌀해서 겉옷이 필요해요.</li>
-<li>9명 이동은 16인승 차량 대절, 또는 Grab 7인승 2대.</li>
-<li>식당·마사지는 9명 단체라 미리 예약하기.</li>
-<li>한국인 45일 무비자, 여권 유효기간 6개월 이상.</li>
-<li>하얏트 리젠시: 커넥팅룸·같은 층 배정, 2/11 레이트 체크아웃 요청.</li>
-<li>항공편 시간과 저녁 식당은 아직 미정이에요.</li>
-</ul></div>
-</aside>
-</main>
-<section id="info" hidden>
-<button class="back" type="button" data-back="1">← 일정으로 돌아가기</button>
+<p class="status foot">일정을 누르면 고칠 수 있어요. 바꾼 내용은 이 주소로 들어온 가족 모두에게 바로 보여요.</p>
+</section>
+<section id="info" class="view" hidden>
 <div class="ih"><div><h2>베트남 여행 필수 정보</h2><p>나트랑 가족여행 9명이 알아두면 좋은 말, 예절, 돈, 안전</p></div><button class="btn" type="button" id="damb">🛍️ 담시장 시세표</button></div>
 <div class="ig">
+<div class="pan wide"><h2>담시장 쇼핑 리스트</h2><p class="status" style="margin:0 0 6px">가족이 함께 써요. 산 물건을 체크하면 모두에게 보여요. <button class="lnk" type="button" id="damb2">시세표 보기</button></p><div id="shop"></div><form class="pk sh" id="shf"><input id="shin" placeholder="살 물건 (예: 커피 3봉)" aria-label="살 물건"><input id="shpr" placeholder="가격·예산" aria-label="가격 또는 예산"><button type="submit">추가</button></form></div>
 <div class="pan wide"><h2>자주 쓰는 베트남어</h2><p class="status" style="margin:0 0 12px">누르면 글자가 크게 떠요. 화면을 직원에게 그대로 보여주세요.</p><div class="ph" id="ph"></div>
 <div class="num"><div><b>1 một</b>못</div><div><b>2 hai</b>하이</div><div><b>3 ba</b>바</div><div><b>4 bốn</b>본</div><div><b>5 năm</b>남</div><div><b>6 sáu</b>사우</div><div><b>7 bảy</b>바이</div><div><b>8 tám</b>땀</div><div><b>9 chín</b>찐</div><div><b>10 mười</b>므어이</div><div><b>100 trăm</b>짬</div><div><b>1,000 nghìn</b>응인</div></div></div>
 <div class="pan"><h2>예절</h2><ul class="il">
@@ -301,9 +309,19 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 <div><b>113</b><span>경찰</span></div><div><b>114</b><span>화재</span></div><div><b>115</b><span>구급차</span></div><div><b>+82-2-3210-0404</b><span>외교부 영사콜센터 (24시간)</span></div></div>
 <p class="status" style="margin:12px 0 0">여권 분실·사고 때는 영사콜센터에 먼저 연락하면 가까운 영사관을 안내해 줘요.</p></div>
 </div>
+<div class="ig">
+<div class="pan"><h2>가족 연락처 · 객실</h2><div id="mems"></div><button class="add" type="button" id="madd" hidden>+ 가족 추가</button><p class="status" style="margin:8px 0 0">사이트 주소를 아는 사람은 누구나 볼 수 있어요.</p></div>
+<div class="pan"><h2>알아두기</h2><ul class="notes">
+<li>2월 나트랑은 건기, 낮 25–29°C. 사막 새벽은 쌀쌀해서 겉옷이 필요해요.</li>
+<li>9명 이동은 16인승 차량 대절, 또는 Grab 7인승 2대.</li>
+<li>식당·마사지는 9명 단체라 미리 예약하기.</li>
+<li>한국인 45일 무비자, 여권 유효기간 6개월 이상.</li>
+<li>하얏트 리젠시: 커넥팅룸·같은 층 배정, 2/11 레이트 체크아웃 요청.</li>
+<li>항공편 시간과 저녁 식당은 아직 미정이에요.</li>
+</ul></div>
+</div>
 </section>
-<section id="cost" hidden>
-<button class="back" type="button" data-back="1">← 일정으로 돌아가기</button>
+<section id="cost" class="view" hidden>
 <div class="ih"><div><h2>함께 쓴 비용</h2><p>식대, 간식, 숙소, 투어까지. 일정에 연결해 두면 날짜별로 모여요.</p></div><button class="btn" type="button" id="cadd" hidden>+ 비용 추가</button></div>
 <p class="status" id="cst"></p>
 <div class="cfig"><div><b id="c-tot">0원</b><span>총 지출</span></div><div><b id="c-per">0원</b><span id="c-perl">1인당</span></div><div><b id="c-cnt">0건</b><span>기록</span></div><div><span>환율 · 1,000원 =</span><br><input id="c-rate" inputmode="numeric" aria-label="1,000원당 동"> <span>동</span></div></div>
@@ -314,7 +332,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--m
 <div class="pan"><h2>정산</h2><div id="cset"></div><p class="status" style="margin:8px 0 0">각자 낸 돈을 모아 똑같이 나눠요. 공금(회비)으로 낸 건 정산에서 빠져요.</p></div>
 </div></div>
 </section>
-<footer>일정을 누르면 고칠 수 있어요. 바꾼 내용은 이 주소로 들어온 가족 모두에게 바로 보여요.</footer>
+<nav class="tabs" aria-label="메뉴"><a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>오늘</span></a><a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg><span>전체일정</span></a><a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.6"/></svg><span>여행정보</span></a><a href="#cost" data-tab="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/></svg><span>지출</span></a></nav>
 <div class="ov" id="damov"><div class="pimg" role="dialog" aria-label="담시장 쇼핑 시세표"><div class="pih"><b>담시장 쇼핑 시세표</b><span><a class="ghost" href="img/dam-market-prices.webp" target="_blank" rel="noopener">크게 보기</a><button class="btn" type="button" id="damx">닫기</button></span></div><img src="img/dam-market-prices.webp" alt="나트랑 담시장 쇼핑 시세표: 의류, 아오자이, 신발, 속옷·수영복, 가방·잡화, 캐리어, 식품, 생활용품 가격과 한국 돈 환산표" width="802" height="879" loading="lazy"></div></div>
 <div class="ov" id="bigov"><div class="big"><p id="bigko"></p><b id="bigvi"></b><p id="bigrd"></p><button class="btn" type="button" id="bigx">닫기</button></div></div>
 <div class="ov" id="cov"><form class="dlg" id="cdlg">
@@ -427,7 +445,7 @@ $("#mems").innerHTML=P.map(m=>`<div class="mem"><div><b>${esc(m.name)}</b>${m.ro
 }
 function renderCost(){
 const tot=C.reduce((a,c)=>a+W(c),0),n=P.length||9;
-$("#ctot").textContent=fW(tot)+" →";$("#c-tot").textContent=fW(tot);$("#c-per").textContent=fW(tot/n);$("#c-perl").textContent=`1인당 (${n}명 기준)`;$("#c-cnt").textContent=C.length+"건";
+$("#ctot").textContent=fW(tot);$("#c-tot").textContent=fW(tot);$("#c-per").textContent=fW(tot/n);$("#c-perl").textContent=`1인당 (${n}명 기준)`;$("#c-cnt").textContent=C.length+"건";
 if(document.activeElement!==$("#c-rate"))$("#c-rate").value=(RATE||18000).toLocaleString("ko-KR");
 $("#cadd").hidden=!costRW;
 const byDay=[...DAYS.map(d=>({k:d.k,l:`${d.d}(${d.w})`})),{k:"",l:"날짜 없음"}];
@@ -455,15 +473,24 @@ function openMem(id){mEdit=id;const m=id?P.find(z=>z.id===id):{name:"",phone:"",
 function closeMem(){$("#mov").classList.remove("on");mEdit=null}
 async function saveP(next){const old=P;P=next;render();if(!pRef)return;try{await pRef.set({list:P})}catch(e){P=old;if(den(e))pRW=false;render()}}
 function status(t,bad){const e=$("#st");e.textContent=t;e.classList.toggle("bad",!!bad)}
-function dday(){const now=new Date(),t=new Date(2027,1,8),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((t-a)/864e5);$("#dday").textContent=d>0?"D-"+d:d===0?"D-day":"여행 중";}
+function dday(){const now=new Date(),t=new Date(2027,1,8),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((t-a)/864e5);$("#dday").textContent=d>0?"D-"+d:d===0?"D-day":d>-5?"여행 "+(1-d)+"일째":"다녀왔어요";}
 function render(){
 const items=Array.isArray(S.items)?S.items:[],pk=Array.isArray(S.packing)?S.packing:[];
 $("#route").innerHTML=`<button class="stop all" type="button" data-d="all" aria-pressed="${sel==="all"}"><i></i><b>전체<em> 일정</em></b><span>5일 한눈에</span></button><div class="d5" role="group" aria-label="날짜별 보기">`+DAYS.map((d,i)=>`<button class="stop" type="button" data-d="${d.k}" aria-pressed="${sel===d.k}"><i></i><b>${d.d}(${d.w})</b><span>${esc(d.n)}</span></button>`).join("")+`</div>`;
 renderMem();renderShop();renderCost();if(typeof drawMap==="function"&&!$("#mapv").hidden)drawMap();
 const shown=sel==="all"?DAYS:DAYS.filter(d=>d.k===sel);
 $("#days").innerHTML=shown.map(d=>{const its=items.filter(x=>x.day===d.k).sort((a,b)=>key(a.time)-key(b.time));const di=DAYS.indexOf(d)+1;
-return `<div class="day"><div class="dayh"><h2>Day ${di} · ${d.d}(${d.w})</h2><span>${esc(d.n)}${dayW(d.k)?` · 지출 ${fW(dayW(d.k))}`:""}</span></div>${its.map(x=>{const b=BK[x.book]||BK[""];const tt=/^\d{1,2}:\d{2}/.test(x.time);
-return `<div class="row"><div class="t${tt?"":" txt"}">${esc(x.time)}</div><div class="w"><h3>${esc(x.title)} ${x.dur?`<small>· ${esc(x.dur)}</small>`:""}</h3>${x.memo?`<p>${esc(x.memo)}</p>`:""}${lkx(x)}</div><div class="acts">${/호텔|하얏트/.test(x.title)?`<a class="walk" href="${WALK}" target="_blank" rel="noopener">숙소 도보 길찾기</a>`:""}${x.book?`<button class="pill ${b[0]}" type="button" data-bk="${esc(x.id)}">${b[1]}</button>`:""}${itemW(x.id)?`<button class="cbadge" type="button" data-cv="1">${fW(itemW(x.id))}</button>`:""}${costRW?`<button class="ed" type="button" data-ca="${esc(x.id)}">+ 비용</button>`:""}${canWrite?`<button class="ed" type="button" data-ed="${esc(x.id)}">수정</button>`:""}</div></div>`}).join("")||`<p class="status">아직 일정이 없어요.</p>`}${canWrite?`<button class="add" type="button" data-add="${d.k}">+ ${d.d} 일정 추가</button>`:""}</div>`}).join("");
+return `<div class="day"><div class="dayh"><h2>Day ${di} · ${d.d}(${d.w})</h2><span>${esc(d.n)}${dayW(d.k)?` · 지출 ${fW(dayW(d.k))}`:""}</span></div>${its.map(x=>rowH(x)).join("")||`<p class="status">아직 일정이 없어요.</p>`}${canWrite?`<button class="add" type="button" data-add="${d.k}">+ ${d.d} 일정 추가</button>`:""}</div>`}).join("");
+function rowH(x,nx){const b=BK[x.book]||BK[""];const tt=/^\d{1,2}:\d{2}/.test(x.time);
+return `<div class="row${nx?" nx":""}"><div class="t${tt?"":" txt"}">${esc(x.time)}</div><div class="w"><h3>${esc(x.title)}${nx?`<span class="nxb">다음</span>`:""} ${x.dur?`<small>· ${esc(x.dur)}</small>`:""}</h3>${x.memo?`<p>${esc(x.memo)}</p>`:""}${lkx(x)}</div><div class="acts">${/호텔|하얏트/.test(x.title)?`<a class="walk" href="${WALK}" target="_blank" rel="noopener">숙소 도보 길찾기</a>`:""}${x.book?`<button class="pill ${b[0]}" type="button" data-bk="${esc(x.id)}">${b[1]}</button>`:""}${itemW(x.id)?`<button class="cbadge" type="button" data-cv="1">${fW(itemW(x.id))}</button>`:""}${costRW?`<button class="ed" type="button" data-ca="${esc(x.id)}">+ 비용</button>`:""}${canWrite?`<button class="ed" type="button" data-ed="${esc(x.id)}">수정</button>`:""}</div></div>`}
+function renderToday(items){const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),t0=new Date(2027,1,8);const di=Math.round((a-t0)/864e5);
+let d,head,extra="";if(di>=0&&di<DAYS.length){d=DAYS[di];head=`오늘 · Day ${di+1} ${d.d}(${d.w})`}else if(di<0){d=DAYS[0];head=`출발일 일정 · ${d.d}(${d.w})`}else{d=null;head="여행이 끝났어요"}
+const el=$("#tdays");if(!el)return;$("#tdh").textContent=head;
+if(!d){el.innerHTML=`<p class="status">즐거운 여행이었어요! <a class="lnk" href="#cost">함께 쓴 비용 정산 보기 →</a></p>`;return}
+const its=items.filter(x=>x.day===d.k).sort((p,q)=>key(p.time)-key(q.time));
+let nxId=null;if(di>=0&&di<DAYS.length){const m=now.getHours()*60+now.getMinutes();const n=its.find(x=>{const r=String(x.time).match(/^(\d{1,2}):(\d{2})/);return r&&(+r[1])*60+(+r[2])>=m});if(n)nxId=n.id}
+el.innerHTML=`<p class="status" style="margin:0 0 4px">${esc(d.n)}${dayW(d.k)?` · 지출 ${fW(dayW(d.k))}`:""}</p><div class="tday">${its.map(x=>rowH(x,x.id===nxId)).join("")||`<p class="status">아직 일정이 없어요.</p>`}</div>${canWrite?`<button class="add" type="button" data-add="${d.k}">+ ${d.d} 일정 추가</button>`:""}`}
+renderToday(items);
 const need=items.filter(x=>x.book==="need"),done=items.filter(x=>x.book==="done");
 $("#need").textContent=need.length;
 $("#bks").innerHTML=[...need,...done].map(x=>{const d=DAYS.find(z=>z.k===x.day);const b=BK[x.book];return `<div class="bk"><span>${esc(x.title)}<br><em>${d?d.d:""} ${esc(x.time)}</em></span><button class="pill ${b[0]}" type="button" data-bk="${esc(x.id)}">${b[1]}</button></div>`}).join("")||`<p class="status">예약할 항목이 없어요.</p>`;
@@ -485,14 +512,14 @@ $("#dlgt").textContent=id?"일정 수정":"일정 추가";$("#f-day").innerHTML=
 $("#f-day").value=x.day;$("#f-time").value=x.time;$("#f-title").value=x.title;$("#f-dur").value=x.dur||"";$("#f-book").value=x.book||"";$("#f-memo").value=x.memo||"";$("#f-spot").value=x.spot||"";$("#f-map").value=x.map||"";$("#f-del").hidden=!id;$("#ov").classList.add("on");$("#f-title").focus()}
 function closeDlg(){$("#ov").classList.remove("on");editId=null}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
-if(t.dataset.d){sel=t.dataset.d;history.replaceState(null,"",sel==="all"?location.pathname:"#"+sel);render();return}
+if(t.dataset.d){sel=t.dataset.d;history.replaceState(null,"","#"+(sel==="all"?"plan":sel));render();return}
 if(t.dataset.bk){if(!canWrite)return;const id=t.dataset.bk;change(()=>{const x=S.items.find(z=>z.id===id);if(x)x.book=x.book==="need"?"done":"need"});return}
 if(t.dataset.ed){openDlg(t.dataset.ed);return}
 if(t.dataset.ca){openCost(null,t.dataset.ca);return}
 if(t.dataset.ce){openCost(t.dataset.ce);return}
 if(t.dataset.cv){location.hash="cost";return}
 if(t.dataset.me){openMem(t.dataset.me);return}
-if(t.dataset.back){location.hash="";return}
+
 if(t.dataset.add){openDlg(null,t.dataset.add);return}
 if(t.dataset.mo){const m=MORE[+t.dataset.mo];if(m)openDlg(null,"d3",{title:m[0],memo:m[1],spot:m[2],map:m[3]});return}
 if(t.dataset.px){const id=t.dataset.px;change(()=>{S.packing=S.packing.filter(p=>p.id!==id)});return}});
@@ -577,9 +604,11 @@ $("#damb").addEventListener("click",()=>$("#damov").classList.add("on"));
 $("#damx").addEventListener("click",()=>$("#damov").classList.remove("on"));
 $("#damov").addEventListener("click",e=>{if(e.target.id==="damov")$("#damov").classList.remove("on")});
 $("#bigov").addEventListener("click",e=>{if(e.target.id==="bigov")$("#bigov").classList.remove("on")});
-function view(){const h=location.hash,on=h==="#info"||h==="#cost";$("#info").hidden=h!=="#info";$("#cost").hidden=h!=="#cost";document.querySelector("main").hidden=on;document.querySelector("footer").hidden=on;$("#route").hidden=on;if(on)window.scrollTo(0,0)}
+let TAB="";function view(){const h=location.hash;const tab=h==="#info"?"info":h==="#cost"?"cost":(h==="#plan"||/^#d[1-5]$/.test(h))?"plan":"today";
+["today","plan","info","cost"].forEach(k=>{$("#"+k).hidden=k!==tab});document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(tab!==TAB){TAB=tab;window.scrollTo(0,0);if(tab==="plan"&&typeof drawMap==="function"&&!$("#mapv").hidden)drawMap()}}
 window.addEventListener("hashchange",view);
-dday();render();view();
+dday();render();view();setTimeout(()=>window.scrollTo(0,0),0);
 (async()=>{$("#share").hidden=false;
 let db=null;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
