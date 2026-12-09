@@ -202,6 +202,19 @@ label .hint{margin-left:6px}
 .si .sa a{font-size:14px;color:var(--sea2);overflow-wrap:anywhere}
 .si .sa button{background:none;border:0;padding:4px 0;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:400px){.tabs a{font-size:11px}.tabs svg{width:22px;height:22px}}
+.accs{display:grid;gap:10px}
+.acc{padding:0}
+.acc summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:60px;border-radius:14px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .2s;flex:none}
+.acc[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.acc summary:hover{background:color-mix(in srgb,var(--sea2) 6%,transparent)}
+.aic{font-size:22px;width:28px;text-align:center;flex:none}
+.atx{display:flex;flex-direction:column;min-width:0}
+.atx b{font:800 17px/1.3 "Gothic A1",sans-serif}
+.atx small{color:var(--mute);font-size:13px}
+.abd{padding:0 16px 16px}
+@media(prefers-reduced-motion:reduce){.acc summary::after{transition:none}}
 /* app shell: slim title bar, one column of cards, bottom tab bar */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .appbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0a4f5c,var(--sea));color:#f4fbfa;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
@@ -275,20 +288,14 @@ a.lnk{font-size:14px;white-space:nowrap}
 <p class="status foot">일정을 누르면 고칠 수 있어요. 바꾼 내용은 이 주소로 들어온 가족 모두에게 바로 보여요.</p>
 </section>
 <section id="info" class="view" hidden>
-<div class="ih"><div><h2>베트남 여행 필수 정보</h2><p>나트랑 가족여행 9명이 알아두면 좋은 말, 예절, 돈, 안전</p></div></div>
-<div class="ig">
-<div class="pan wide"><h2>자주 쓰는 베트남어</h2><p class="status" style="margin:0 0 12px">누르면 글자가 크게 떠요. 화면을 직원에게 그대로 보여주세요.</p><div class="ph" id="ph"></div>
-<div class="num"><div><b>1 một</b>못</div><div><b>2 hai</b>하이</div><div><b>3 ba</b>바</div><div><b>4 bốn</b>본</div><div><b>5 năm</b>남</div><div><b>6 sáu</b>사우</div><div><b>7 bảy</b>바이</div><div><b>8 tám</b>땀</div><div><b>9 chín</b>찐</div><div><b>10 mười</b>므어이</div><div><b>100 trăm</b>짬</div><div><b>1,000 nghìn</b>응인</div></div></div>
-<div class="pan"><h2>예절</h2><ul class="il">
-<li><b>사원·성당</b>에서는 어깨와 무릎을 가리고, 신발 벗으라는 곳은 벗어요. 참탑·대성당 가는 날 긴 옷 하나 챙기기.</li>
-<li>남의 <b>머리를 쓰다듬지</b> 않아요. 아이 머리도 마찬가지예요.</li>
-<li>사람을 손가락으로 가리키지 말고, 부를 때는 <b>손바닥을 아래로</b> 해서 손짓해요.</li>
-<li>물건이나 돈은 <b>두 손</b>이나 오른손으로 주고받아요.</li>
-<li>사람을 찍을 때는 먼저 <b>허락</b>을 구해요.</li>
-<li>식당·공공장소에서 <b>큰 소리</b>는 자제해요. 9명이 함께면 더 눈에 띄어요.</li>
-<li>화가 나도 <b>언성을 높이지 않기</b>. 웃으며 말해야 일이 잘 풀려요.</li>
-</ul></div>
-<div class="pan"><h2>돈과 팁</h2><ul class="il">
+<div class="ih"><div><h2>베트남 여행 필수 정보</h2><p>궁금한 항목을 누르면 펼쳐져요.</p></div></div>
+<div class="accs">
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">🆘</span><span class="atx"><b>긴급 연락처</b><small>경찰 113 · 구급차 115 · 영사콜센터</small></span></summary><div class="abd"><div class="em">
+<div><b>113</b><span>경찰</span></div><div><b>114</b><span>화재</span></div><div><b>115</b><span>구급차</span></div><div><b>+82-2-3210-0404</b><span>외교부 영사콜센터 (24시간)</span></div></div>
+<p class="status" style="margin:12px 0 0">여권 분실·사고 때는 영사콜센터에 먼저 연락하면 가까운 영사관을 안내해 줘요.</p></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">💬</span><span class="atx"><b>자주 쓰는 베트남어</b><small>인사·주문·흥정, 숫자 읽기</small></span></summary><div class="abd"><p class="status" style="margin:0 0 12px">누르면 글자가 크게 떠요. 화면을 직원에게 그대로 보여주세요.</p><div class="ph" id="ph"></div>
+<div class="num"><div><b>1 một</b>못</div><div><b>2 hai</b>하이</div><div><b>3 ba</b>바</div><div><b>4 bốn</b>본</div><div><b>5 năm</b>남</div><div><b>6 sáu</b>사우</div><div><b>7 bảy</b>바이</div><div><b>8 tám</b>땀</div><div><b>9 chín</b>찐</div><div><b>10 mười</b>므어이</div><div><b>100 trăm</b>짬</div><div><b>1,000 nghìn</b>응인</div></div></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">💵</span><span class="atx"><b>돈과 팁</b><small>환율, 지폐 구분, ATM, 팁</small></span></summary><div class="abd"><ul class="il">
 <li>화폐는 <b>동(VND)</b>. 1만 원은 대략 <b>18만 동</b> 안팎이에요. 출발 전 환율을 확인하세요.</li>
 <li>가격표의 <b>k는 1,000동</b>이에요. 50k는 5만 동이에요.</li>
 <li><b>2만 동과 50만 동</b>(파란색), <b>1만 동과 20만 동</b>(갈색)은 색이 비슷해서 헷갈리기 쉬워요. 낼 때 0 개수를 세기.</li>
@@ -297,41 +304,45 @@ a.lnk{font-size:14px;white-space:nowrap}
 <li>호텔·마트·큰 식당은 카드, <b>시장·노점·마사지 팁은 현금</b>.</li>
 <li>팁은 의무가 아니에요. 마사지는 1인 <b>5만~10만 동</b>, 호텔 짐 옮겨주면 2만~5만 동 정도가 흔해요.</li>
 <li>담시장·야시장은 <b>흥정</b>이 기본이에요. 마트는 정찰제예요.</li>
-</ul></div>
-<div class="pan"><h2>이동</h2><ul class="il">
+</ul></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">🚕</span><span class="atx"><b>이동</b><small>Grab, 택시, 길 건너기</small></span></summary><div class="abd"><ul class="il">
 <li><b>Grab</b> 앱을 미리 설치하고 카드를 등록해요. 9명이면 7인승 2대예요.</li>
 <li>택시는 미터기를 켰는지 확인하고, 가능하면 Grab을 써요.</li>
 <li><b>길 건너기</b>: 뛰지 말고 일정한 속도로 천천히 걸어요. 오토바이가 피해 가요.</li>
 <li>공항↔시내 약 40분, 판랑 사막은 차로 2시간 넘게 걸려요.</li>
-</ul></div>
-<div class="pan"><h2>건강·안전</h2><ul class="il">
+</ul></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">🙏</span><span class="atx"><b>예절</b><small>사원·성당 옷차림, 손짓</small></span></summary><div class="abd"><ul class="il">
+<li><b>사원·성당</b>에서는 어깨와 무릎을 가리고, 신발 벗으라는 곳은 벗어요. 참탑·대성당 가는 날 긴 옷 하나 챙기기.</li>
+<li>남의 <b>머리를 쓰다듬지</b> 않아요. 아이 머리도 마찬가지예요.</li>
+<li>사람을 손가락으로 가리키지 말고, 부를 때는 <b>손바닥을 아래로</b> 해서 손짓해요.</li>
+<li>물건이나 돈은 <b>두 손</b>이나 오른손으로 주고받아요.</li>
+<li>사람을 찍을 때는 먼저 <b>허락</b>을 구해요.</li>
+<li>식당·공공장소에서 <b>큰 소리</b>는 자제해요. 9명이 함께면 더 눈에 띄어요.</li>
+<li>화가 나도 <b>언성을 높이지 않기</b>. 웃으며 말해야 일이 잘 풀려요.</li>
+</ul></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">🩺</span><span class="atx"><b>건강·안전</b><small>물, 날치기, 햇볕, 비상약</small></span></summary><div class="abd"><ul class="il">
 <li><b>수돗물은 마시지 않기</b>. 생수를 사 마시고 양치도 생수가 마음 편해요.</li>
 <li>휴대폰·가방은 <b>차도 반대쪽</b>으로 들어요. 오토바이 날치기 조심.</li>
 <li>햇볕이 강해요. 선크림, 모자, 모기 기피제를 챙겨요.</li>
 <li>여권은 호텔 금고에 두고 <b>사본·사진</b>을 휴대폰에 저장해요.</li>
 <li>어르신·아이는 비상약(소화제, 지사제, 해열제)을 따로 챙겨요.</li>
-</ul></div>
-<div class="pan"><h2>알아두면 편한 것</h2><ul class="il">
+</ul></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">🔌</span><span class="atx"><b>알아두면 편한 것</b><small>시차, 전기, 입국, 날씨</small></span></summary><div class="abd"><ul class="il">
 <li><b>시차</b>: 한국보다 2시간 느려요. 한국 9시면 베트남 7시.</li>
 <li><b>전기</b>: 220V, 한국 플러그 대부분 그대로 써요. 멀티탭 하나 있으면 편해요.</li>
 <li><b>입국</b>: 한국인 45일 무비자, 여권 유효기간 6개월 이상.</li>
 <li><b>날씨</b>: 2월은 건기, 낮 25–29°C. 사막 새벽은 쌀쌀해요.</li>
 <li><b>음식</b>: 고수가 싫으면 주문할 때 미리 말하기(위 표현 참고).</li>
-</ul></div>
-<div class="pan wide"><h2>긴급 연락처</h2><div class="em">
-<div><b>113</b><span>경찰</span></div><div><b>114</b><span>화재</span></div><div><b>115</b><span>구급차</span></div><div><b>+82-2-3210-0404</b><span>외교부 영사콜센터 (24시간)</span></div></div>
-<p class="status" style="margin:12px 0 0">여권 분실·사고 때는 영사콜센터에 먼저 연락하면 가까운 영사관을 안내해 줘요.</p></div>
-</div>
-<div class="ig">
-<div class="pan"><h2>가족 연락처 · 객실</h2><div id="mems"></div><button class="add" type="button" id="madd" hidden>+ 가족 추가</button><p class="status" style="margin:8px 0 0">사이트 주소를 아는 사람은 누구나 볼 수 있어요.</p></div>
-<div class="pan"><h2>알아두기</h2><ul class="notes">
+</ul></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">👨‍👩‍👧</span><span class="atx"><b>가족 연락처 · 객실</b><small>9명 연락처와 방 번호</small></span></summary><div class="abd"><div id="mems"></div><button class="add" type="button" id="madd" hidden>+ 가족 추가</button><p class="status" style="margin:8px 0 0">사이트 주소를 아는 사람은 누구나 볼 수 있어요.</p></div></details>
+<details class="pan acc"><summary><span class="aic" aria-hidden="true">📝</span><span class="atx"><b>알아두기</b><small>우리 여행 메모</small></span></summary><div class="abd"><ul class="notes">
 <li>2월 나트랑은 건기, 낮 25–29°C. 사막 새벽은 쌀쌀해서 겉옷이 필요해요.</li>
 <li>9명 이동은 16인승 차량 대절, 또는 Grab 7인승 2대.</li>
 <li>식당·마사지는 9명 단체라 미리 예약하기.</li>
 <li>한국인 45일 무비자, 여권 유효기간 6개월 이상.</li>
 <li>하얏트 리젠시: 커넥팅룸·같은 층 배정, 2/11 레이트 체크아웃 요청.</li>
 <li>항공편 시간과 저녁 식당은 아직 미정이에요.</li>
-</ul></div>
+</ul></div></details>
 </div>
 </section>
 <section id="shopping" class="view" hidden>
