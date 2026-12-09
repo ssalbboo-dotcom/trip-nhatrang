@@ -2,7 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a4f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="나트랑여행">
 <title>나트랑 가족여행</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -215,6 +223,11 @@ label .hint{margin-left:6px}
 .atx small{color:var(--mute);font-size:13px}
 .abd{padding:0 16px 16px}
 @media(prefers-reduced-motion:reduce){.acc summary::after{transition:none}}
+.inst{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--panel);border:1.5px dashed var(--sea2);border-radius:16px;padding:10px 14px;color:var(--ink)}
+.inst img{border-radius:12px;flex:none}
+.inst b{display:block;font:800 16px/1.3 "Gothic A1",sans-serif}
+.inst small{display:block;color:var(--mute);font-size:13px}
+#ihow ol{margin:0;padding-left:20px}#ihow li{margin:8px 0}
 /* app shell: slim title bar, one column of cards, bottom tab bar */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .appbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0a4f5c,var(--sea));color:#f4fbfa;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
@@ -271,6 +284,7 @@ a.lnk{font-size:14px;white-space:nowrap}
 <g fill="#0f3e33"><path d="M14 -190 C-30 -205 -70 -190 -90 -160 C-50 -180 -20 -180 14 -190Z"/><path d="M14 -190 C50 -215 90 -205 110 -180 C70 -195 40 -192 14 -190Z"/><path d="M14 -190 C0 -230 -30 -245 -60 -240 C-25 -228 -5 -212 14 -190Z"/><path d="M14 -190 C40 -170 55 -135 52 -110 C40 -140 28 -165 14 -190Z"/></g></g>
 </svg><div class="hin"><b id="dday">D-</b><span>2027년 2월 8일(월) – 12일(금)</span><span>3박 5일 · 가족 9명</span></div></div>
 <div class="quick"><a class="qk walkto" href="#" target="_blank" rel="noopener"><small>숙소</small><b>길찾기</b></a><a class="qk" href="#cost"><small>함께 쓴 비용</small><b id="ctot">0원</b></a><a class="qk warn" href="#plan"><small>예약 필요</small><b id="need">0</b></a></div>
+<button class="inst" type="button" id="inst" hidden><img src="img/icon-192.png" alt="" width="48" height="48"><span><b>휴대폰 앱으로 설치하기</b><small>홈 화면에 아이콘이 생기고, 인터넷이 약해도 열려요</small></span></button>
 <div class="pan"><div class="ph3"><h2 id="tdh">오늘 일정</h2><a class="lnk" href="#plan">전체일정 →</a></div><div id="tdays"></div></div>
 <div class="pan"><h2>예약 체크</h2><div id="bks"></div></div>
 <div class="pan"><h2>준비물</h2><p class="status" style="margin:0 0 6px">체크는 이 휴대폰에만 저장돼요. 목록은 함께 써요.</p><div id="pack"></div><form class="pk" id="pkf"><input id="pkin" placeholder="준비물 추가" aria-label="준비물 추가"><button type="submit">추가</button></form></div>
@@ -376,6 +390,7 @@ a.lnk{font-size:14px;white-space:nowrap}
 <label for="c-day">날짜</label><select id="c-day"></select>
 <div class="dbtn"><button type="button" class="del" id="c-del">삭제</button><span style="display:flex;gap:8px"><button type="button" class="ghost" id="c-cancel">취소</button><button type="submit" class="btn">저장</button></span></div>
 </form></div>
+<div class="ov" id="iov"><div class="dlg"><h2>홈 화면에 앱 추가하기</h2><div id="ihow"></div><div class="dbtn" style="justify-content:flex-end"><button class="btn" type="button" id="ix">알겠어요</button></div></div></div>
 <div class="ov" id="sov"><form class="dlg" id="sdlg">
 <h2 id="sdt">쇼핑정보 추가</h2>
 <label for="s-cat">분류</label><select id="s-cat"></select>
@@ -679,7 +694,20 @@ let TAB="";function view(){const h=location.hash;const tab=h==="#info"?"info":h=
 ["today","plan","info","shopping","cost"].forEach(k=>{$("#"+k).hidden=k!==tab});document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 if(tab!==TAB){TAB=tab;window.scrollTo(0,0);if(tab==="plan"&&typeof drawMap==="function"&&!$("#mapv").hidden)drawMap()}}
 window.addEventListener("hashchange",view);
-window.addEventListener("load",()=>{if(!/^#d[1-5]$/.test(location.hash))window.scrollTo(0,0)});dday();render();view();setTimeout(()=>{const m=location.hash.match(/^#(d[1-5])$/);if(m)jump(m[1]);else window.scrollTo(0,0)},0);
+window.addEventListener("load",()=>{if(!/^#d[1-5]$/.test(location.hash))window.scrollTo(0,0)});
+if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+let BIP=null;const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+$("#inst").hidden=STANDALONE||!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)&&!IOS;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;if(!STANDALONE)$("#inst").hidden=false});
+window.addEventListener("appinstalled",()=>{$("#inst").hidden=true;BIP=null});
+$("#inst").addEventListener("click",async()=>{if(BIP){BIP.prompt();try{await BIP.userChoice}catch(e){}BIP=null;return}
+const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+$("#ihow").innerHTML=inApp?`<p>지금은 카카오톡 같은 앱 안의 브라우저로 열려 있어요. 오른쪽 아래(또는 위) 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 뒤 다시 이 버튼을 눌러 주세요.</p>`
+:IOS?`<ol><li><b>Safari</b>로 이 페이지를 열어요.</li><li>아래쪽 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고 오른쪽 위 <b>추가</b>를 눌러요.</li></ol>`
+:`<ol><li><b>Chrome</b>(또는 삼성 인터넷)으로 이 페이지를 열어요.</li><li>오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li></ol>`;$("#iov").classList.add("on")});
+$("#ix").addEventListener("click",()=>$("#iov").classList.remove("on"));
+$("#iov").addEventListener("click",e=>{if(e.target.id==="iov")$("#iov").classList.remove("on")});dday();render();view();setTimeout(()=>{const m=location.hash.match(/^#(d[1-5])$/);if(m)jump(m[1]);else window.scrollTo(0,0)},0);
 (async()=>{$("#share").hidden=false;
 let db=null;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
