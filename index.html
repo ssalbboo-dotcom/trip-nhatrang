@@ -228,6 +228,7 @@ label .hint{margin-left:6px}
 .inst b{display:block;font:800 16px/1.3 "Gothic A1",sans-serif}
 .inst small{display:block;color:var(--mute);font-size:13px}
 #ihow ol{margin:0;padding-left:20px}#ihow li{margin:8px 0}
+.cr p.cby{font-size:13px;margin-top:2px}
 /* app shell: slim title bar, one column of cards, bottom tab bar */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .appbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0a4f5c,var(--sea));color:#f4fbfa;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
@@ -386,6 +387,7 @@ a.lnk{font-size:14px;white-space:nowrap}
 <label for="c-title">내용</label><input id="c-title" placeholder="예: 라라시푸드 저녁" required>
 <div class="two"><div><label for="c-amt">금액</label><input id="c-amt" inputmode="numeric" placeholder="예: 2,500,000" required></div><div><label for="c-cur">통화</label><select id="c-cur"><option value="VND">동 (VND)</option><option value="KRW">원 (KRW)</option></select></div></div>
 <div class="two"><div><label for="c-cat">분류</label><select id="c-cat"></select></div><div><label for="c-pay">낸 사람</label><select id="c-pay"></select></div></div>
+<label for="c-by">기록한 사람 <small class="hint">이 휴대폰에서 다음부터 자동으로 채워져요</small></label><input id="c-by" list="c-byl" required placeholder="이름 (예: 엄마, 큰아들)" autocomplete="off"><datalist id="c-byl"></datalist>
 <label for="c-item">연결할 일정</label><select id="c-item"></select>
 <label for="c-day">날짜</label><select id="c-day"></select>
 <div class="dbtn"><button type="button" class="del" id="c-del">삭제</button><span style="display:flex;gap:8px"><button type="button" class="ghost" id="c-cancel">취소</button><button type="submit" class="btn">저장</button></span></div>
@@ -532,7 +534,7 @@ if(document.activeElement!==$("#c-rate"))$("#c-rate").value=(RATE||18000).toLoca
 $("#cadd").hidden=!costRW;
 const byDay=[...DAYS.map(d=>({k:d.k,l:`${d.d}(${d.w})`})),{k:"",l:"날짜 없음"}];
 $("#clist").innerHTML=C.length?byDay.map(d=>{const cs=C.filter(c=>(c.day||"")===d.k).sort((a,b)=>(a.ts||0)-(b.ts||0));if(!cs.length)return"";const it=id=>(S.items||[]).find(x=>x.id===id);
-return `<div class="cday"><span>${esc(d.l)}</span><span>${fW(cs.reduce((a,c)=>a+W(c),0))}</span></div>`+cs.map(c=>{const i=it(c.item);return `<div class="cr"><div><b>${esc(c.title)}</b><p>${esc(c.cat||"기타")} · ${esc(pname(c.payer))}${i?` · ${esc(i.time)} ${esc(i.title)}`:""}</p></div><div class="amt">${fW(W(c))}${c.cur!=="KRW"?`<small>${fA(c)}</small>`:""}</div>${costRW?`<button class="ed" type="button" data-ce="${esc(c.id)}">수정</button>`:"<span></span>"}</div>`}).join("")}).join(""):`<p class="status">아직 기록이 없어요. 일정 옆 "+ 비용"이나 위의 "+ 비용 추가"로 적어 보세요.</p>`;
+return `<div class="cday"><span>${esc(d.l)}</span><span>${fW(cs.reduce((a,c)=>a+W(c),0))}</span></div>`+cs.map(c=>{const i=it(c.item);return `<div class="cr"><div><b>${esc(c.title)}</b><p>${esc(c.cat||"기타")} · 낸 사람 ${esc(pname(c.payer))}${i?` · ${esc(i.time)} ${esc(i.title)}`:""}</p>${c.by||c.ts?`<p class="cby">✍️ ${c.by?esc(c.by)+" 기록":"기록"}${c.ts?" · "+esc(new Date(c.ts).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})):""}</p>`:""}</div><div class="amt">${fW(W(c))}${c.cur!=="KRW"?`<small>${fA(c)}</small>`:""}</div>${costRW?`<button class="ed" type="button" data-ce="${esc(c.id)}">수정</button>`:"<span></span>"}</div>`}).join("")}).join(""):`<p class="status">아직 기록이 없어요. 일정 옆 "+ 비용"이나 위의 "+ 비용 추가"로 적어 보세요.</p>`;
 const cats=CATS.map(k=>[k,C.filter(c=>(c.cat||"기타")===k).reduce((a,c)=>a+W(c),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=cats.length?cats[0][1]:1;
 $("#ccat").innerHTML=cats.map(([k,v])=>`<div class="cbar"><span>${esc(k)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><em>${fW(v)}</em></div>`).join("")||`<p class="status">기록이 쌓이면 보여요.</p>`;
 if(!P.length){$("#cset").innerHTML=`<p class="status">일정 화면의 "가족 연락처 · 객실"에 이름을 넣으면 누가 누구에게 얼마를 보내면 되는지 계산해 드려요.</p>`;return}
@@ -548,7 +550,7 @@ $("#c-pay").innerHTML=`<option value="">미정</option><option value="pool">공�
 $("#c-item").innerHTML=`<option value="">연결 안 함</option>`+DAYS.map(d=>`<optgroup label="${d.d}(${d.w})">`+(S.items||[]).filter(x=>x.day===d.k).sort((a,b)=>key(a.time)-key(b.time)).map(x=>`<option value="${esc(x.id)}">${esc(x.time)} ${esc(x.title)}</option>`).join("")+`</optgroup>`).join("");
 $("#c-day").innerHTML=DAYS.map(d=>`<option value="${d.k}">${d.d}(${d.w})</option>`).join("")+`<option value="">날짜 없음</option>`;
 const g=/식사|점심|저녁|조식|시푸드/.test(it?it.title:"")?"식대":/카페|커피/.test(it?it.title:"")?"간식·카페":/마사지/.test(it?it.title:"")?"마사지":/투어|참탑|사막/.test(it?it.title:"")?"투어·입장":/공항|이동/.test(it?it.title:"")?"교통":/하얏트|호텔|체크/.test(it?it.title:"")?"숙소":/마트|쇼핑|시장/.test(it?it.title:"")?"쇼핑":"식대";
-$("#c-title").value=c?c.title:(it?it.title:"");$("#c-amt").value=c?(+c.amt).toLocaleString("ko-KR"):"";$("#c-cur").value=c?c.cur:"VND";$("#c-cat").value=c?(c.cat||"기타"):g;$("#c-pay").value=c?(c.payer||""):"";$("#c-item").value=c?(c.item||""):(item||"");$("#c-day").value=c?(c.day||""):(it?it.day:(sel!=="all"?sel:"d3"));
+$("#c-title").value=c?c.title:(it?it.title:"");$("#c-amt").value=c?(+c.amt).toLocaleString("ko-KR"):"";$("#c-cur").value=c?c.cur:"VND";$("#c-cat").value=c?(c.cat||"기타"):g;$("#c-pay").value=c?(c.payer||""):"";{let me="";try{me=localStorage.getItem("nt-me")||""}catch(e){}$("#c-by").value=c&&c.by?c.by:me;$("#c-byl").innerHTML=P.map(m=>`<option value="${esc(m.name)}">`).join("")}$("#c-item").value=c?(c.item||""):(item||"");$("#c-day").value=c?(c.day||""):(it?it.day:(sel!=="all"?sel:"d3"));
 $("#c-del").hidden=!id;$("#cov").classList.add("on");$("#c-amt").focus()}
 function closeCost(){$("#cov").classList.remove("on");cEdit=null}
 function openMem(id){mEdit=id;const m=id?P.find(z=>z.id===id):{name:"",phone:"",room:""};if(!m)return;$("#mdt").textContent=id?"가족 정보 수정":"가족 추가";$("#m-name").value=m.name;$("#m-phone").value=m.phone||"";$("#m-room").value=m.room||"";$("#m-del").hidden=!id;$("#mov").classList.add("on");$("#m-name").focus()}
@@ -624,7 +626,7 @@ $("#c-cancel").addEventListener("click",closeCost);$("#cov").addEventListener("c
 $("#m-cancel").addEventListener("click",closeMem);$("#mov").addEventListener("click",e=>{if(e.target.id==="mov")closeMem()});
 $("#cadd").addEventListener("click",()=>openCost(null,null));$("#madd").addEventListener("click",()=>openMem(null));
 $("#cdlg").addEventListener("submit",async e=>{e.preventDefault();const amt=+String($("#c-amt").value).replace(/[^0-9.]/g,"");const title=$("#c-title").value.trim();if(!title||!(amt>0))return;
-const v={title,amt,cur:$("#c-cur").value,cat:$("#c-cat").value,payer:$("#c-pay").value,item:$("#c-item").value,day:$("#c-day").value};const id=cEdit;closeCost();if(!cCol){cst("공유 저장소에 연결되지 않아 저장할 수 없어요.",true);return}
+const v={title,amt,cur:$("#c-cur").value,cat:$("#c-cat").value,payer:$("#c-pay").value,by:$("#c-by").value.trim().slice(0,30),item:$("#c-item").value,day:$("#c-day").value};if(!v.by){$("#c-by").focus();return}try{localStorage.setItem("nt-me",v.by)}catch(e){}const id=cEdit;closeCost();if(!cCol){cst("공유 저장소에 연결되지 않아 저장할 수 없어요.",true);return}
 try{if(id){const o=C.find(z=>z.id===id);await cCol.doc(id).set(Object.assign({ts:o&&o.ts||Date.now()},v))}else await cCol.add(Object.assign({ts:Date.now()},v));cst("저장됨")}catch(er){cst(den(er)?"저장 권한이 없어요. 링크를 확인해 주세요.":"저장하지 못했어요. 다시 해주세요.",true)}});
 $("#c-del").addEventListener("click",async()=>{const id=cEdit;closeCost();if(!cCol||!id)return;try{await cCol.doc(id).delete();cst("삭제했어요")}catch(er){cst("삭제하지 못했어요.",true)}});
 $("#mdlg").addEventListener("submit",e=>{e.preventDefault();const v={name:$("#m-name").value.trim(),phone:$("#m-phone").value.trim(),room:$("#m-room").value.trim()};if(!v.name)return;const id=mEdit;closeMem();
@@ -723,7 +725,7 @@ try{pRef=db.doc("trip/people");pRef.onSnapshot(s=>{pRead=canWrite;pRW=canWrite;i
 try{siRef=db.doc("trip/shopinfo");siRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const d=s.exists?s.data()||{}:{};SI=Array.isArray(d.list)?d.list.map(x=>({id:String(x.id||""),ts:+x.ts||0,cat:["item","place","info"].includes(x.cat)?x.cat:"info",title:String(x.title||""),price:String(x.price||""),where:String(x.where||""),url:String(x.url||""),memo:String(x.memo||"")})):[];renderSI()},e=>{})}catch(e){}
 try{shRef=db.doc("trip/shop");shRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const d=s.exists?s.data()||{}:{};SH=Array.isArray(d.list)?d.list.map(x=>({id:String(x.id||""),t:String(x.t||""),p:String(x.p||""),on:!!x.on})):[];render()},e=>{})}catch(e){}
 try{rRef=db.doc("trip/costcfg");rRef.onSnapshot(s=>{if(s.exists){const v=+(s.data()||{}).rate;if(v>0)RATE=v}render()},e=>{})}catch(e){}
-try{cCol=db.collection("costs");costRW=canWrite;cCol.onSnapshot(q=>{C=q.docs.map(d=>{const x=d.data()||{};return {id:d.id,title:String(x.title||""),amt:+x.amt||0,cur:x.cur==="KRW"?"KRW":"VND",cat:String(x.cat||"기타"),payer:String(x.payer||""),item:String(x.item||""),day:String(x.day||""),ts:+x.ts||0}});render()},e=>{cst("비용 기록을 불러오지 못했어요.",true)})}catch(e){}
+try{cCol=db.collection("costs");costRW=canWrite;cCol.onSnapshot(q=>{C=q.docs.map(d=>{const x=d.data()||{};return {id:d.id,title:String(x.title||""),amt:+x.amt||0,cur:x.cur==="KRW"?"KRW":"VND",cat:String(x.cat||"기타"),payer:String(x.payer||""),by:String(x.by||""),item:String(x.item||""),day:String(x.day||""),ts:+x.ts||0}});render()},e=>{cst("비용 기록을 불러오지 못했어요.",true)})}catch(e){}
 render();
 })();
 }
